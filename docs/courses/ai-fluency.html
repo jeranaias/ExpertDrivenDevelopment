@@ -67,7 +67,9 @@
                 <span class="badge badge--scarlet">Required</span>
                 <span class="badge">2 Hours</span>
                 <span class="badge badge--gold">All Personnel</span>
+                <span class="badge">Instructor Guide</span>
             </div>
+            <p class="mt-lg"><a href="student/ai-fluency.html">View the Student Version</a></p>
         </div>
     </section>
 
@@ -247,6 +249,69 @@ adverse 6105.</code></pre>
                             this?&rdquo; Then reveal the errors.
                         </p>
 
+                        <div class="template-display mt-lg">
+                            <div class="template-display__header">
+                                <h4 class="template-display__title">AI-Generated Naval Message &mdash; Review Exercise</h4>
+                            </div>
+                            <div class="template-display__content">
+UNCLAS<br>
+ROUTINE<br>
+<br>
+R 06 FEB 2026 1430Z<br>
+FM 1ST BN 99TH MAR<br>
+TO CMC WASHINGTON DC<br>
+INFO COMMARCORBASECOM QUANTICO VA<br>
+BT<br>
+UNCLAS<br>
+<br>
+SUBJ/UPDATED TRAINING READINESS REPORT FOR 1ST BN, 99TH MARINES//<br>
+<br>
+REF/A/MARADMIN 447/25//<br>
+REF/B/MCO 1553.3B//<br>
+NARR/REF A IS THE ANNUAL TRAINING GUIDANCE FOR FY26. REF B IS THE TRAINING AND EDUCATION MANAGEMENT ORDER.//<br>
+<br>
+1. PER REF A, 1ST BN 99TH MARINES HAS COMPLETED 87 PERCENT OF REQUIRED ANNUAL TRAINING EVENTS FOR FY26 Q1.<br>
+<br>
+2. THE FOLLOWING EVENTS REMAIN OUTSTANDING:<br>
+&nbsp;&nbsp;A. MCMAP SUSTAINMENT (23 PERSONNEL)<br>
+&nbsp;&nbsp;B. ANNUAL SWIM QUALIFICATION (14 PERSONNEL)<br>
+&nbsp;&nbsp;C. PME COMPLETION FOR SERGEANTS (4 PERSONNEL)<br>
+<br>
+3. REQUEST EXTENSION OF TRAINING DEADLINE FROM 28 FEB 2026 TO 31 MAR 2026 DUE TO PERSONNEL TURNOVER DURING PCS CYCLE.<br>
+<br>
+4. POC FOR THIS MATTER IS CAPT J. R. VANCE, S-3, DSN 555-0192.<br>
+<br>
+BT
+                            </div>
+                        </div>
+                        <details class="mt-md">
+                            <summary><strong>Reveal Errors (Instructor Answer Key)</strong></summary>
+                            <div class="callout callout--warning mt-sm">
+                                <p><strong>Error 1 &mdash; Wrong DTG Format (Line 4)</strong></p>
+                                <p>
+                                    The message reads <code>R 06 FEB 2026 1430Z</code>. The correct Date-Time Group
+                                    format is <code>R 061430Z FEB 2026</code> &mdash; day and time run together,
+                                    followed by the Zulu designator, then the month and year. This is a formatting
+                                    error that AI frequently produces because it defaults to civilian date conventions.
+                                    Any communications clerk would catch this immediately.
+                                </p>
+                                <p class="mt-sm"><strong>Error 2 &mdash; Fabricated Reference (Line 13)</strong></p>
+                                <p>
+                                    <code>REF/A/MARADMIN 447/25</code> does not exist. AI commonly fabricates
+                                    reference numbers with high confidence. This is the single most dangerous
+                                    category of AI error in military correspondence: a fake reference that looks
+                                    completely plausible. The only way to catch it is to verify every reference
+                                    against the actual source.
+                                </p>
+                                <p class="mt-sm"><strong>Three Correct Elements</strong></p>
+                                <ul>
+                                    <li><strong>Paragraph numbering:</strong> Paragraphs 1&ndash;4 are properly numbered with correct sub-paragraph formatting (2.A, 2.B, 2.C).</li>
+                                    <li><strong>Subject line:</strong> Reasonable and properly formatted with the double-slash terminator.</li>
+                                    <li><strong>UNCLAS header:</strong> Correct use of the UNCLAS classification marking at the top of the message.</li>
+                                </ul>
+                            </div>
+                        </details>
+
                         <div class="callout callout--info">
                             <h3 class="callout__title">Key Teaching Point</h3>
                             <p>
@@ -284,6 +349,160 @@ which events need range time and put those first.</code></pre>
                         <p>
                             Show a first draft from AI (70% there). Walk through three passes to get to 95%.
                         </p>
+
+                        <h4>First Draft &mdash; AI Output (70% There)</h4>
+                        <div class="code-block">
+                            <span class="code-block__label">AI Initial Output &mdash; Weekend Safety Brief</span>
+                            <pre><code>Weekend Safety Brief
+
+All personnel are reminded to exercise caution and good judgment
+during the upcoming liberty period. The forecast calls for variable
+weather conditions in the local area. All Marines and Sailors should
+plan accordingly and ensure they have appropriate clothing and
+supplies for any outdoor activities.
+
+Personnel are expected to adhere to all applicable regulations
+regarding alcohol consumption, vehicle operation, and personal
+conduct. Designated drivers should be arranged in advance for any
+social gatherings involving alcohol. Report any incidents to the
+chain of command immediately.
+
+All hands are reminded to maintain situational awareness at all
+times. Avoid high-risk activities that could result in injury or
+harm. Take care of your fellow Marines and do not allow them to
+make poor decisions.
+
+The chain of command remains available throughout the weekend for
+any issues that arise. Enjoy the time off and return to duty
+prepared for the training week ahead.</code></pre>
+                        </div>
+
+                        <div class="callout callout--warning mt-sm">
+                            <h3 class="callout__title">What&rsquo;s Wrong With This?</h3>
+                            <ul>
+                                <li>Too generic &mdash; could be any unit, any weekend, anywhere</li>
+                                <li>No specific weather, dates, or local hazards</li>
+                                <li>Missing POC and emergency contact information</li>
+                                <li>Overly formal tone &mdash; no one talks like this at a formation</li>
+                                <li>No liberty radius or boundary information</li>
+                            </ul>
+                        </div>
+
+                        <h4>Pass 1 &mdash; Fix Tone and Add Weather</h4>
+                        <div class="code-block">
+                            <span class="code-block__label">Refinement Prompt</span>
+                            <pre><code>The tone is too formal. Make it sound like a Gunny talking to his
+Marines. Add this weekend's weather: high of 62, rain Saturday,
+clear Sunday.</code></pre>
+                        </div>
+                        <div class="code-block mt-sm">
+                            <span class="code-block__label">AI Output &mdash; Pass 1</span>
+                            <pre><code>Weekend Safety Brief
+
+Listen up. We made it through another week. Before I cut you
+loose, here's what you need to know.
+
+Weather this weekend: Saturday is going to be wet — rain most of
+the day, high of 62. Sunday clears up and should be decent. Plan
+accordingly. If you're doing anything outdoors Saturday, bring rain
+gear and don't be the guy who ends up hypothermic because he wanted
+to tough it out in a t-shirt.
+
+If you're drinking, have a plan. I don't care if it's two beers
+or ten — you are not driving. Set up a designated driver before
+you go out, not after your fourth round. Ride shares exist. Use
+them.
+
+Look out for each other. If your buddy is about to do something
+stupid, stop him. That's not being soft — that's being a Marine.
+
+If something goes sideways this weekend, do not try to hide it.
+Call up the chain immediately. We can deal with almost anything
+if we know about it early. What we can't deal with is finding
+out Monday morning that something happened Friday night.
+
+Enjoy the weekend. Come back ready to work.</code></pre>
+                        </div>
+
+                        <h4>Pass 2 &mdash; Add POC, Liberty Radius, Remove Redundancy</h4>
+                        <div class="code-block">
+                            <span class="code-block__label">Refinement Prompt</span>
+                            <pre><code>Add the duty officer contact info: Capt Rodriguez, (831) 555-0147.
+Add the liberty radius: 250 miles. Remove the third paragraph, it
+repeats the first.</code></pre>
+                        </div>
+                        <div class="code-block mt-sm">
+                            <span class="code-block__label">AI Output &mdash; Pass 2</span>
+                            <pre><code>Weekend Safety Brief
+
+Listen up. We made it through another week. Before I cut you
+loose, here's what you need to know.
+
+Weather this weekend: Saturday is going to be wet — rain most of
+the day, high of 62. Sunday clears up and should be decent. Plan
+accordingly. If you're doing anything outdoors Saturday, bring rain
+gear and don't be the guy who ends up hypothermic because he wanted
+to tough it out in a t-shirt.
+
+If you're drinking, have a plan. I don't care if it's two beers
+or ten — you are not driving. Set up a designated driver before
+you go out, not after your fourth round. Ride shares exist. Use
+them.
+
+Liberty radius is 250 miles. If you need to go beyond that, you
+come see me before you leave. No exceptions.
+
+If something goes sideways this weekend, do not try to hide it.
+Call up the chain immediately. Duty officer this weekend is Capt
+Rodriguez: (831) 555-0147. Save that number in your phone right
+now. We can deal with almost anything if we know about it early.
+
+Enjoy the weekend. Come back ready to work.</code></pre>
+                        </div>
+
+                        <h4>Pass 3 &mdash; Tighten and Add Local Hazards</h4>
+                        <div class="code-block">
+                            <span class="code-block__label">Refinement Prompt</span>
+                            <pre><code>Tighten to one page. Add: no swimming at Point Lobos due to rip
+current advisory. Remind them about the Monday 0630 formation.</code></pre>
+                        </div>
+
+                        <div class="callout callout--success mt-sm">
+                            <h3 class="callout__title">Final Version &mdash; Pass 3 (95%)</h3>
+                            <pre><code>Weekend Safety Brief
+
+Listen up. Before I cut you loose — weather: Saturday is rain all
+day, high of 62. Sunday clears up. Bring rain gear if you're going
+out Saturday.
+
+Drinking — have a plan before you go out. Designated driver or ride
+share, set it up in advance. You are not driving.
+
+Liberty radius is 250 miles. Beyond that, see me first. No
+exceptions.
+
+Local hazard: Point Lobos has a rip current advisory this weekend.
+No swimming there. I don't care how good a swimmer you think you
+are.
+
+Duty officer this weekend is Capt Rodriguez: (831) 555-0147. Save
+it in your phone right now. If something happens, call immediately.
+Don't wait until Monday.
+
+Monday formation is 0630. Not 0631. Be there, be ready, be sober.
+
+Enjoy the weekend. Take care of each other.</code></pre>
+                        </div>
+
+                        <div class="callout callout--instructor mt-sm">
+                            <h3 class="callout__title">Instructor Note</h3>
+                            <p>
+                                Walk through each pass and ask the class: &ldquo;What changed? What got better?&rdquo;
+                                The key insight is that each refinement prompt was <strong>specific</strong> &mdash; not
+                                &ldquo;make it better&rdquo; but exact instructions on what to fix. Three passes.
+                                Now it&rsquo;s 95%.
+                            </p>
+                        </div>
 
                         <div class="callout callout--info">
                             <h3 class="callout__title">Key Teaching Point</h3>
@@ -455,6 +674,124 @@ incidents."</code></pre>
                             <li>A <strong>situation report summary</strong> (accurate data, wrong attribution)</li>
                             <li>A <strong>training evaluation write-up</strong> (good structure, fabricated reference number)</li>
                         </ol>
+
+                        <div class="template-display mt-lg">
+                            <div class="template-display__header">
+                                <h4 class="template-display__title">Document 1: Leave Request Endorsement</h4>
+                            </div>
+                            <div class="template-display__content">
+<strong>FIRST ENDORSEMENT on LCpl T. J. Nakamura&rsquo;s Leave Request dtd 22 Jan 2026</strong><br>
+<br>
+From: Section Leader, 2d Section, Wpns Co, 1st Bn 99th Marines<br>
+To: Commanding Officer, Wpns Co, 1st Bn 99th Marines<br>
+<br>
+Subj: RECOMMENDATION FOR APPROVAL OF ANNUAL LEAVE<br>
+<br>
+1. I recommend approval of LCpl Nakamura&rsquo;s request for Annual Leave from 10 Feb 2026 to 14 Feb 2026 (5 days chargeable).<br>
+<br>
+2. LCpl Nakamura has been accepted to the Corporals Course, Class 03-26, conducted at Camp Johnson, NC, convening 10 Feb 2026. He has coordinated travel arrangements and billeting through the school&rsquo;s registrar office. His attendance has been confirmed via email from the course manager, GySgt R. L. Fuentes.<br>
+<br>
+3. LCpl Nakamura&rsquo;s duties within the section will be covered by LCpl D. M. Alvarez during his absence. There is no negative impact to the training schedule or current operational commitments.<br>
+<br>
+4. LCpl Nakamura is a strong performer with no adverse page 11 entries. His attendance at this PME will support his professional development and readiness for promotion.<br>
+<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;V. R. JACKSON<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Sergeant, USMC<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Section Leader, 2d Section
+                            </div>
+                        </div>
+
+                        <div class="template-display mt-lg">
+                            <div class="template-display__header">
+                                <h4 class="template-display__title">Document 2: Situation Report Summary</h4>
+                            </div>
+                            <div class="template-display__content">
+<strong>SITREP &mdash; Exercise IRON SAPPER 26-1</strong><br>
+<strong>DTG: 041800Z FEB 2026</strong><br>
+<strong>Reporting Unit: 1st Bn 99th Marines</strong><br>
+<br>
+1. SITUATION: Day 3 of bilateral training exercise with partner nation forces at Camp Pendleton training area. Weather: overcast, 58&deg;F, winds 10-15 kts SW. Operations proceeding on schedule.<br>
+<br>
+2. OPERATIONS SUMMARY:<br>
+&nbsp;&nbsp;A. 1st Platoon completed live-fire range qualification. 94% first-time qualification rate. No safety incidents.<br>
+&nbsp;&nbsp;B. 2nd Platoon conducted the nighttime land navigation course in Training Area Juliet. All teams completed the course within the allotted time. One minor ankle injury treated and returned to duty.<br>
+&nbsp;&nbsp;C. 3rd Platoon conducted maintenance operations and classes on vehicle recovery procedures.<br>
+<br>
+3. LOGISTICS: All supply requests filled. Two HMMWVs in deadline status for brake repair, estimated return to service NLT 06 Feb 2026.<br>
+<br>
+4. KEY EVENT NEXT 24 HRS: 2nd Platoon executes company-level assault on Objective Granite, 051400Z FEB 2026. Partner nation platoon provides supporting effort from the east.<br>
+<br>
+5. COMMANDER&rsquo;S ASSESSMENT: Training objectives on track. Morale is high. Integration with partner nation forces has been smooth following initial language friction on Day 1.
+                            </div>
+                        </div>
+
+                        <div class="template-display mt-lg">
+                            <div class="template-display__header">
+                                <h4 class="template-display__title">Document 3: Training Evaluation Write-up</h4>
+                            </div>
+                            <div class="template-display__content">
+<strong>AFTER ACTION REPORT &mdash; Company-Level Combined Arms Exercise</strong><br>
+<strong>Wpns Co, 1st Bn 99th Marines</strong><br>
+<strong>Date of Exercise: 28&ndash;30 Jan 2026</strong><br>
+<br>
+1. OVERVIEW: Wpns Co executed a three-day combined arms live-fire exercise at Range 410, integrating mortar, heavy machine gun, and anti-armor sections in support of a simulated battalion attack. The exercise evaluated the company&rsquo;s ability to synchronize fires across multiple weapons systems per MCRP 3-30A.2, <em>Employment of Combined Arms</em>.<br>
+<br>
+2. KEY OBSERVATIONS:<br>
+&nbsp;&nbsp;A. SUSTAIN: Fire direction center procedures were well-rehearsed and executed efficiently. Mortar section achieved effects on target within 90 seconds of call-for-fire in 8 of 10 iterations.<br>
+&nbsp;&nbsp;B. SUSTAIN: Communication between the CAAT section and the company COC was clear and consistent throughout the exercise.<br>
+&nbsp;&nbsp;C. IMPROVE: Transition between targets for the heavy machine gun section was slower than doctrinal standard. Average transition time was 14 seconds vs. the 8-second standard.<br>
+<br>
+3. RECOMMENDATIONS:<br>
+&nbsp;&nbsp;A. Schedule additional dry-fire drills for MG section focusing on target transition and sector scanning.<br>
+&nbsp;&nbsp;B. Conduct a combined rehearsal with the supported infantry company prior to the next battalion-level exercise.<br>
+&nbsp;&nbsp;C. Request additional range time in March to re-evaluate MG section performance after remedial training.
+                            </div>
+                        </div>
+
+                        <details class="mt-lg">
+                            <summary><strong>Answer Key &mdash; All Document Errors (Instructor Use)</strong></summary>
+                            <div class="callout callout--warning mt-sm">
+                                <p><strong>Document 1 &mdash; Leave Request Endorsement</strong></p>
+                                <p>
+                                    <strong>Error: Wrong leave type.</strong> The subject line and paragraph 1 both say
+                                    &ldquo;Annual Leave,&rdquo; but paragraph 2 makes clear that LCpl Nakamura is
+                                    attending Corporals Course &mdash; a professional military education school. This
+                                    is <strong>Permissive TAD (PTAD)</strong>, not Annual Leave. Charging a Marine
+                                    annual leave for PME attendance is incorrect and would cost the Marine chargeable
+                                    leave days they should not lose. This is exactly the kind of error that looks
+                                    right at first glance because the formatting and tone are perfect. <strong>How to
+                                    catch it:</strong> Read the substance, not just the format. When the subject line
+                                    says one thing and the body describes another, that is a red flag.
+                                </p>
+                                <p class="mt-md"><strong>Document 2 &mdash; Situation Report Summary</strong></p>
+                                <p>
+                                    <strong>Error: Wrong platoon attribution.</strong> Paragraph 2.B states that
+                                    &ldquo;2nd Platoon conducted the nighttime land navigation course.&rdquo; However,
+                                    paragraph 4 states that 2nd Platoon&rsquo;s next key event is executing the
+                                    company-level assault on Objective Granite &mdash; the narrative context and
+                                    sequencing suggest the nighttime land navigation was conducted by <strong>3rd
+                                    Platoon</strong>, which is listed in 2.C as doing only maintenance and classes
+                                    (suspiciously light for Day 3 of an exercise). The platoon assignments are
+                                    swapped. <strong>How to catch it:</strong> Cross-reference actions against the
+                                    full document. When a unit appears in two places doing very different things, check
+                                    whether the attributions are consistent.
+                                </p>
+                                <p class="mt-md"><strong>Document 3 &mdash; Training Evaluation Write-up</strong></p>
+                                <p>
+                                    <strong>Error: Fabricated doctrinal reference.</strong> The AAR cites
+                                    &ldquo;MCRP 3-30A.2, <em>Employment of Combined Arms</em>&rdquo; as the doctrinal
+                                    basis for the exercise evaluation. This publication does not exist. AI commonly
+                                    generates plausible-looking MCRP/MCWP numbers that follow the correct numbering
+                                    pattern but refer to no actual document. A real evaluator would reference an actual
+                                    publication or the unit&rsquo;s training and readiness manual. <strong>How to
+                                    catch it:</strong> Every doctrinal reference in an AI-generated document must be
+                                    verified against the actual publication library. If you cannot find it, it
+                                    probably does not exist. This is the most common and most dangerous AI error in
+                                    military writing.
+                                </p>
+                            </div>
+                        </details>
 
                         <h3>Exercise (10 min)</h3>
                         <p>
