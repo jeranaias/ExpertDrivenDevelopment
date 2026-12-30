@@ -1120,7 +1120,7 @@ body.deck-body .slide {
 
    Source files (originally separate, now consolidated here):
      - docs/decks/shared/deck.css         → Week 2 (body.w2-deck)
-     - Week 3 deck.css from git 521d88e   → Week 3 (body.w3-deck)
+     - Week 3 deck.css from git 8dd85aa   → Week 3 (body.w3-deck)
      - docs/decks/deck.css                → Week 4 (body.w4-deck)
 
    Weeks 5 and 6 keep their bespoke component CSS inline because
@@ -2373,7 +2373,7 @@ body.w2-deck .hud, body.w2-deck .help, body.w2-deck .notes { display: none !impo
 
 
 
-/* ----- Week 3: Platform Training (restored from git 521d88e) ----- */
+/* ----- Week 3: Platform Training (restored from git 8dd85aa) ----- */
 /* ============================================================
    EDD Training — Shared Deck Stylesheet
    Visual identity inherited from the EDD site (style.css):

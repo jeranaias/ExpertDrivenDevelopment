@@ -97,7 +97,7 @@ Add a second worked example: **Weekly Readiness Rollup** — Frequency weekly, M
 
 No new CSS files. Reuse `style.css`, `deck.css`, `cheatsheet.css`, `handout.css`, `pack.css`.
 
-## 3. File Edits (Surface Pass — mirrors commit 5d5bcd6)
+## 3. File Edits (Surface Pass — mirrors commit 74ded59)
 
 | File | Edit |
 |---|---|
