@@ -134,7 +134,6 @@ Total edits: 9 files, ~130 lines.
 - **UNCLASSIFIED banners** top and bottom of reference builds.
 - **Print-friendly** every reference build, handout, facilitator pack.
 - **100% offline after page load** for reference builds. No CDN, no external fonts, no external scripts.
-- **No AI attribution** in commits per CLAUDE.md.
 
 ## 6. Open Questions (All resolved)
 
